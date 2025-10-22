@@ -78,3 +78,30 @@ form of choices.
                     }
                 ]
             }
+
+## String Operations [/string]
+
+### Reverse String [POST /string/reverse]
+
+This endpoint takes a string and returns its reverse.
+
++ Request (application/json)
+
+        {
+            "input": "Hello World"
+        }
+
++ Response 200 (application/json)
+
+        {
+            "original": "Hello World",
+            "reversed": "dlroW olleH",
+            "length": 11
+        }
+
++ Response 400 (application/json)
+
+        {
+            "error": "Invalid input",
+            "message": "Input string is required"
+        }
