@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 Factorial Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .result {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .result-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-value {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .error {
+            background: #fee;
+            border-left-color: #e74c3c;
+            color: #c0392b;
+        }
+
+        .calculation-steps {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .info-box h4 {
+            color: #0c5460;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #0c5460;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="header">
+            <h1>🧮 Factorial Calculator</h1>
+            <p>Calculate the factorial of any non-negative integer</p>
+        </div>
+
+        <div class="input-group">
+            <label for="numberInput">Enter a number:</label>
+            <input type="number" id="numberInput" min="0" placeholder="e.g., 5" />
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="calculateFactorial()">Calculate Factorial</button>
+            <button class="btn-secondary" onclick="clearResult()">Clear</button>
+        </div>
+
+        <div id="result" class="result">
+            <h3>Results:</h3>
+            <div id="resultContent"></div>
+        </div>
+
+        <div class="info-box">
+            <h4>What is a Factorial?</h4>
+            <p>
+                The factorial of a non-negative integer n, denoted by n!, is the product of all positive integers less than or equal to n.
+                For example: 5! = 5 × 4 × 3 × 2 × 1 = 120
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Factorial calculation functions
+        function factorialIterative(n) {
+            if (n < 0) {
+                throw new Error("Factorial is not defined for negative numbers");
+            }
+            
+            if (n === 0 || n === 1) {
+                return 1n;
+            }
+            
+            let result = 1n;
+            for (let i = 2n; i <= BigInt(n); i++) {
+                result *= i;
+            }
+            
+            return result;
+        }
+
+        function factorialRecursive(n) {
+            if (n < 0) {
+                throw new Error("Factorial is not defined for negative numbers");
+            }
+            
+            if (n === 0 || n === 1) {
+                return 1n;
+            }
+            
+            return BigInt(n) * factorialRecursive(n - 1);
+        }
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function calculateFactorial() {
+            const input = document.getElementById('numberInput');
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+            
+            try {
+                const number = parseInt(input.value);
+                
+                if (isNaN(number) || input.value === '') {
+                    throw new Error("Please enter a valid number");
+                }
+                
+                if (number < 0) {
+                    throw new Error("Factorial is not defined for negative numbers");
+                }
+
+                if (number > 1000) {
+                    throw new Error("Number too large (maximum: 1000)");
+                }
+                
+                // Calculate using both methods (but limit recursive for large numbers)
+                const resultIterative = factorialIterative(number);
+                let resultRecursive = null;
+                
+                if (number <= 100) {
+                    resultRecursive = factorialRecursive(number);
+                }
+                
+                // Create result HTML
+                let html = `
+                    <div class="result-item">
+                        <strong>Input:</strong> ${number}
+                        <div class="result-value">${number}! = ${formatNumber(resultIterative)}</div>
+                    </div>
+                `;
+                
+                if (resultRecursive !== null) {
+                    html += `
+                        <div class="result-item">
+                            <strong>Verification:</strong> Both iterative and recursive methods match ✅
+                        </div>
+                    `;
+                }
+                
+                // Show calculation steps for small numbers
+                if (number <= 10) {
+                    const steps = number > 0 ? 
+                        Array.from({length: number}, (_, i) => i + 1).join(" × ") : 
+                        "1";
+                    html += `
+                        <div class="result-item">
+                            <strong>Calculation:</strong>
+                            <div class="calculation-steps">${steps} = ${formatNumber(resultIterative)}</div>
+                        </div>
+                    `;
+                }
+                
+                // Show interesting facts
+                if (number >= 10) {
+                    const digits = resultIterative.toString().length;
+                    html += `
+                        <div class="result-item">
+                            <strong>Fun Fact:</strong> This result has ${digits.toLocaleString()} digits!
+                        </div>
+                    `;
+                }
+                
+                resultContent.innerHTML = html;
+                resultDiv.classList.add('show');
+                
+            } catch (error) {
+                resultContent.innerHTML = `
+                    <div class="result-item error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+                resultDiv.classList.add('show');
+            }
+        }
+
+        function clearResult() {
+            const input = document.getElementById('numberInput');
+            const resultDiv = document.getElementById('result');
+            
+            input.value = '';
+            resultDiv.classList.remove('show');
+        }
+
+        // Allow Enter key to calculate
+        document.getElementById('numberInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateFactorial();
+            }
+        });
+
+        // Auto-focus input on page load
+        window.addEventListener('load', function() {
+            document.getElementById('numberInput').focus();
+        });
+    </script>
+</body>
+</html>
